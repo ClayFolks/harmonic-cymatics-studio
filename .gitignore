@@ -1,0 +1,15 @@
+node_modules/
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+private/
+store/
+*.db
+.env
+.env.*
+PAYHIP_LISTING.md
+PROFILE_README_SNIPPET.md
+REPO_ABOUT.txt
+*keys.txt
+*.pdf

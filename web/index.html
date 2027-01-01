@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Made by Farbod Yekta. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Harmonic Cymatics Studio · ClayFolks</title>
+  <meta name="description" content="Museum-grade real-time Chladni plate cymatics visualizer and uplifting harmonic synthesizer.">
+  <meta name="theme-color" content="#0b0a08">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" class="brand-icon">
+      <div>
+        <p class="eyebrow">ClayFolks · Precision Sound &amp; Pattern Laboratory</p>
+        <h1>Harmonic Cymatics Studio</h1>
+      </div>
+    </div>
+    <div id="pro-slot" class="pro-slot"></div>
+  </header>
+
+  <main class="layout">
+    <section class="stage panel" aria-label="Chladni plate">
+      <div class="stage-head">
+        <div>
+          <h2>Chladni Plate</h2>
+          <p class="muted">Nodal-line sand figure · ψ = cos(nπx)·cos(mπy) − cos(mπx)·cos(nπy)</p>
+        </div>
+        <div class="seg" role="group" aria-label="Visual mode">
+          <button type="button" data-visual="gold" class="active">Gold Sand</button>
+          <button type="button" data-visual="ink">Luminous Ink</button>
+          <button type="button" data-visual="spectrum">Spectrum</button>
+        </div>
+      </div>
+      <div class="plate-wrap"><canvas id="plate" aria-label="Animated Chladni plate"></canvas></div>
+      <div class="readout">
+        <div><span>Mode (m, n)</span><strong id="mode-label">(2, 3)</strong></div>
+        <div><span>Modal frequency</span><strong id="modal-hz">—</strong></div>
+        <div><span>Drive frequency</span><strong id="drive-hz">—</strong></div>
+        <div><span>Nearest note</span><strong id="drive-note">—</strong></div>
+      </div>
+      <canvas id="scope" width="900" height="110" aria-label="Oscilloscope"></canvas>
+      <div class="stage-foot">
+        <label class="check"><input type="checkbox" id="follow" checked> Let the played pitch choose the nearest resonant mode</label>
+        <button type="button" class="btn small ghost" id="reset-grains">Redistribute Grains</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h2>Plate Modes</h2>
+        <div id="mode-presets" class="chips"></div>
+        <div class="pro-block" data-pro>
+          <div class="pro-head"><h3>Custom Mode Lab</h3><span class="pro-tag">PRO</span></div>
+          <div class="row">
+            <label>m <input type="number" id="m-in" min="1" max="12" value="2"></label>
+            <label>n <input type="number" id="n-in" min="1" max="12" value="3"></label>
+            <button type="button" class="btn" id="apply-mode">Apply Mode</button>
+          </div>
+          <p class="muted">Any mode pair from 1 to 12. Equal m and n cancel out, so the lab shifts n by one.</p>
+          <button type="button" class="btn small pro-unlock-inline">Unlock Pro</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Tuning &amp; Scale</h2>
+        <div class="grid2">
+          <label>Reference pitch
+            <select id="a4"><option value="440">A4 = 440 Hz</option><option value="432">A4 = 432 Hz</option></select>
+          </label>
+          <label>Temperament
+            <select id="tuning"><option value="equal">Equal temperament</option><option value="just">Just intonation</option></select>
+          </label>
+          <label>Scale
+            <select id="scale">
+              <option value="lydian">Lydian</option>
+              <option value="majorPentatonic">Major Pentatonic</option>
+              <option value="major">Ionian (Major)</option>
+              <option value="dorian">Dorian</option>
+            </select>
+          </label>
+          <label>Tonic <select id="tonic"></select></label>
+        </div>
+        <h3>Harmonic Overtone Mixer</h3>
+        <div id="overtones" class="overtones"></div>
+        <p class="muted">Partials 1–3 are in the free preview. Partials 4–8 unlock with Pro.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Drone &amp; Breathing Pacer</h2>
+        <div class="row">
+          <button type="button" class="btn" id="drone">Start Drone</button>
+          <button type="button" class="btn" id="breath">Start Breathing Pacer</button>
+        </div>
+        <label class="slider">Tempo <input type="range" id="bpm" min="30" max="120" value="60"> <output id="bpm-out">60 BPM</output></label>
+        <div class="breath-box"><div class="breath-orb" id="breath-orb"></div><span id="breath-label">Ready</span></div>
+      </section>
+    </aside>
+
+    <section class="panel keyboard-panel">
+      <div class="stage-head">
+        <div>
+          <h2>Polyphonic Synthesizer</h2>
+          <p class="muted">Play with the mouse, touch, or computer keys A W S E D F T G Y H U J K. Highlighted keys belong to the chosen scale.</p>
+        </div>
+      </div>
+      <div id="keyboard" class="keyboard" aria-label="Piano keyboard"></div>
+      <h3>Colour–Frequency Correspondence</h3>
+      <div id="color-strip" class="color-strip"></div>
+      <p class="muted small">Pitch classes are mapped around the colour wheel as an artistic convention used by colour-music composers; the chakra names follow the common modern seven-note association.</p>
+    </section>
+
+    <section class="panel">
+      <div class="stage-head">
+        <div>
+          <h2>Uplifting Chord Progression</h2>
+          <p class="muted">Now playing: <span class="chord-now">—</span></p>
+        </div>
+        <div class="row">
+          <select id="prog-presets" aria-label="Progression preset"></select>
+          <label class="inline">Bars <select id="bars"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select></label>
+          <button type="button" class="btn primary" id="play-prog">Play Progression</button>
+        </div>
+      </div>
+      <div id="progression" class="progression"></div>
+      <p class="muted">The free preview plays one bar. The multi-bar sequencer (up to 8 bars) unlocks with Pro.</p>
+    </section>
+
+    <section class="panel pro-block" data-pro>
+      <div class="pro-head"><h2>Studio Export &amp; Preset Library</h2><span class="pro-tag">PRO</span></div>
+      <div class="row wrap">
+        <button type="button" class="btn" id="export-wav">Export Progression WAV</button>
+        <button type="button" class="btn" id="export-png">Export Plate PNG (2400 px)</button>
+        <input type="text" id="preset-name" placeholder="Preset name" maxlength="60" aria-label="Preset name">
+        <button type="button" class="btn" id="save-preset">Save Preset</button>
+        <button type="button" class="btn ghost" id="export-presets">Export Presets JSON</button>
+        <label class="btn ghost file">Import Presets JSON<input type="file" id="import-presets" accept="application/json"></label>
+        <button type="button" class="btn small pro-unlock-inline">Unlock Pro</button>
+      </div>
+      <div id="preset-list" class="preset-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">Copyright (c) 2026 ClayFolks · Runs offline in your browser · Audio is synthesized locally.</footer>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="license-core.js"></script>
+  <script src="pro-gate.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

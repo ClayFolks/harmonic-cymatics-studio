@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harmonic Cymatics Studio preset",
+  "type": "object",
+  "required": [
+    "name",
+    "m",
+    "n"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "m": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "n": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "visual": {
+      "type": "string",
+      "enum": [
+        "gold",
+        "ink",
+        "spectrum"
+      ]
+    },
+    "a4": {
+      "type": "integer",
+      "enum": [
+        432,
+        440
+      ]
+    },
+    "tuning": {
+      "type": "string",
+      "enum": [
+        "equal",
+        "just"
+      ]
+    },
+    "scale": {
+      "type": "string",
+      "enum": [
+        "lydian",
+        "majorPentatonic",
+        "major",
+        "dorian"
+      ]
+    },
+    "tonic": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 11
+    },
+    "bpm": {
+      "type": "number",
+      "minimum": 30,
+      "maximum": 120
+    },
+    "overtones": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    }
+  }
+}

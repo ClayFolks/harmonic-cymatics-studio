@@ -1,0 +1,168 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Harmonic Cymatics Studio API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8787"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          }
+        }
+      }
+    },
+    "/api/presets": {
+      "get": {
+        "summary": "List saved presets",
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          }
+        }
+      },
+      "post": {
+        "summary": "Save a preset",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Preset"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          },
+          "201": {
+            "description": "Preset saved"
+          },
+          "400": {
+            "description": "Invalid input"
+          }
+        }
+      }
+    },
+    "/api/render": {
+      "post": {
+        "summary": "Render a PNG plate and WAV tone as base64 JSON",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Preset"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          },
+          "400": {
+            "description": "Invalid input"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Preset": {
+        "title": "Harmonic Cymatics Studio preset",
+        "type": "object",
+        "required": [
+          "name",
+          "m",
+          "n"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "m": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "visual": {
+            "type": "string",
+            "enum": [
+              "gold",
+              "ink",
+              "spectrum"
+            ]
+          },
+          "a4": {
+            "type": "integer",
+            "enum": [
+              432,
+              440
+            ]
+          },
+          "tuning": {
+            "type": "string",
+            "enum": [
+              "equal",
+              "just"
+            ]
+          },
+          "scale": {
+            "type": "string",
+            "enum": [
+              "lydian",
+              "majorPentatonic",
+              "major",
+              "dorian"
+            ]
+          },
+          "tonic": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "bpm": {
+            "type": "number",
+            "minimum": 30,
+            "maximum": 120
+          },
+          "overtones": {
+            "type": "array",
+            "minItems": 8,
+            "maxItems": 8,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

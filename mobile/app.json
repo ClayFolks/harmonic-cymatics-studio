@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Harmonic Cymatics Studio",
+    "slug": "harmonic-cymatics-studio",
+    "version": "1.0.0",
+    "orientation": "default",
+    "description": "Museum-grade real-time Chladni plate cymatics visualizer and uplifting harmonic synthesizer with Gold Sand, Luminous Ink and Spectrum modes, Lydian and just-intonation tuning, 432/440 Hz, overtone mixer and progression builder. Made by Farbod Yekta.",
+    "userInterfaceStyle": "dark",
+    "icon": "./icon.png",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.clayfolks.harmoniccymaticsstudio"
+    },
+    "android": {
+      "package": "com.clayfolks.harmoniccymaticsstudio",
+      "adaptiveIcon": {
+        "foregroundImage": "./icon.png",
+        "backgroundColor": "#0b0a08"
+      }
+    }
+  }
+}

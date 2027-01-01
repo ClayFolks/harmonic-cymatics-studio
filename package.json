@@ -1,0 +1,15 @@
+{
+  "name": "harmonic-cymatics-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Watch sound become geometry. Harmonic Cymatics Studio is a real-time Chladni plate visualizer and polyphonic harmonic synthesizer for musicians, composers, educators and sound designers.",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test tests/core.test.mjs",
+    "serve": "python3 -m http.server 8000 --directory web"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
